@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>after jay</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="phone">
+
+    <!-- ЭКРАН БЛОКИРОВКИ -->
+
+    <section id="lockScreen" class="screen lock-screen">
+
+      <div class="lock-content">
+
+        <div class="date" id="date">
+          Среда, 03 Января
+        </div>
+        
+        <div class="clock" id="clock">04:20</div>
+
+        <div class="do-not-disturb lock-dnd">
+  <span class="moon">☾</span>
+  <span>Не беспокоить</span>
+</div>
+
+        <div class="password-area">
+
+  <p class="password-title">Введите пароль</p>
+
+  <!-- Индикатор введённых цифр -->
+
+  <div class="password-dots">
+    <span class="dot" id="dot1"></span>
+    <span class="dot" id="dot2"></span>
+    <span class="dot" id="dot3"></span>
+    <span class="dot" id="dot4"></span>
+  </div>
+
+  <!-- Сообщение об ошибке -->
+
+  <p id="error" class="error-message"></p>
+
+  <!-- Цифровая клавиатура -->
+
+  <div class="keypad">
+
+    <button onclick="pressNumber('1')">1</button>
+    <button onclick="pressNumber('2')">2</button>
+    <button onclick="pressNumber('3')">3</button>
+
+    <button onclick="pressNumber('4')">4</button>
+    <button onclick="pressNumber('5')">5</button>
+    <button onclick="pressNumber('6')">6</button>
+
+    <button onclick="pressNumber('7')">7</button>
+    <button onclick="pressNumber('8')">8</button>
+    <button onclick="pressNumber('9')">9</button>
+
+    <button class="zero" onclick="pressNumber('0')">0</button>
+
+  </div>
+
+  <!-- Кнопка удаления цифры -->
+
+  <button class="delete-button" onclick="deleteNumber()">
+    Удалить
+  </button>
+
+</div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section id="homeScreen" class="screen home-screen hidden">
+
+      
+<div class="status-bar">
+        <span>04:20</span>
+        <div class="status-icons">
+    <span class="signal" aria-label="Полный сигнал">
+      <span></span><span></span><span></span><span></span>
+    </span>
+
+    <span class="network">5G</span>
+
+    <span class="battery" aria-label="Заряд батареи">
+      <span class="battery-level"></span>
+    </span>
+  </div>
+      </div>
+
+      <div class="app-grid">
+
+<button class="app-icon">
+    <img src="assets/youtube.jpg" alt="Youtube">
+  </button>
+
+<button class="app-icon" onclick="openApp('gallery')">
+    <img src="assets/gallery.jpg" alt="Галерея">
+  </button>
+
+<button class="app-icon" onclick="openApp('notes')">
+    <img src="assets/notes.jpg" alt="Заметки">
+  </button>
+
+<button class="app-icon">
+    <img src="assets/x.png" alt="X">
+  </button>
+
+  <button class="app-icon" onclick="openApp('navigator')">
+    <img src="assets/navigator.jpg" alt="Навигатор">
+  </button>
+
+  <button class="app-icon" onclick="openApp('translator')">
+    <img src="assets/translator.jpg" alt="Переводчик">
+  </button>
+
+  <button class="app-icon" onclick="openApp('instagram')">
+    <img src="assets/insta.jpg" alt="Insta">
+  </button>
+
+  <button class="app-icon" onclick="openApp('bank')">
+    <img src="assets/bank.jpg" alt="<Банк>">
+  </button>
+
+  <button class="app-icon" onclick="openApp('music')">
+    <img src="assets/music.jpg" alt="Музыка">
+  </button>
+
+  <button class="app-icon">
+    <img src="assets/guitar.png" alt="GarageBand">
+  </button>
+
+  </div>
+
+<div class="dock">
+
+  <button class="dock-app" onclick="openApp('calls')">
+    <img src="assets/calls.jpg" alt="Вызовы">
+  </button>
+
+  <button class="dock-app" onclick="openApp('browser')">
+    <img src="assets/browser.jpg" alt="Браузер">
+  </button>
+
+  <button class="dock-app" onclick="openApp('messages')">
+    <img src="assets/messages.jpg" alt="Сообщения">
+  </button>
+
+  <button class="dock-app" onclick="openApp('camera')">
+    <img src="assets/camera1.jpg" alt="Камера">
+  </button>
+
+</div>
+    </section>
+
+
+    <!-- СЮДА БУДУТ ДОБАВЛЯТЬСЯ ПРИЛОЖЕНИЯ -->
+
+    <section id="appScreen" class="screen app-screen hidden">
+
+      <button onclick="goHome()" class="back-button">
+        ← На главный экран
+      </button>
+
+      <div id="appContent"></div>
+<button
+  class="home-indicator"
+  onclick="goHome()"
+  aria-label="На главный экран"
+></button>
+    </section>
+
+  </div>
+
+  <script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
